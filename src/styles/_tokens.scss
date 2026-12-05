@@ -1,0 +1,76 @@
+:root {
+  /* Predominantly Black Editorial Palette */
+  --color-canvas: #000000;
+  --color-surface: #090a0c;
+  --color-surface-elevated: #111317;
+  --color-surface-subtle: #060708;
+
+  /* Ink & Contrast Tokens */
+  --color-ink: #f5f5f7;
+  --color-ink-secondary: #a1a6b0;
+  --color-ink-muted: #6c727d;
+  --color-ink-inverse: #000000;
+
+  /* Subtle Structural Borders */
+  --color-border: rgba(255, 255, 255, 0.1);
+  --color-border-subtle: rgba(255, 255, 255, 0.06);
+  --color-border-strong: rgba(255, 255, 255, 0.22);
+
+  /* Restrained Monochrome & Subtle Spatial Signal Accents */
+  --color-accent-primary: #f5f5f7;
+  --color-accent-primary-hover: #ffffff;
+  --color-accent-primary-ink: #000000;
+  --color-accent-subtle: rgba(255, 255, 255, 0.05);
+
+  /* Form & Validation Status Tokens */
+  --color-status-error: #e07a5f;
+  --color-status-error-bg: rgba(224, 122, 95, 0.1);
+
+  /* Restrained Geospatial Data Tones (confined strictly to spatial visualisations) */
+  --color-data-hydro: #5b9bd5;
+  --color-data-terrain: #c89b6e;
+  --color-data-veg: #68a383;
+  --color-data-alert: #d0785a;
+
+  /* Typography Families (bound via next/font in app/layout.tsx) */
+  --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Spacing Scale (base-8 rhythm with generous negative space) */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.5rem;    /* 24px */
+  --space-6: 2rem;      /* 32px */
+  --space-8: 3rem;      /* 48px */
+  --space-10: 4rem;     /* 64px */
+  --space-12: 5.5rem;   /* 88px */
+  --space-14: 7.5rem;   /* 120px */
+  --space-16: 9.5rem;   /* 152px */
+
+  /* Layout & Grid */
+  --container-max: 1240px;
+  --page-padding-x: clamp(1.25rem, 4vw, 3rem);
+  --grid-gutter: 2rem;
+  --header-height: 4.25rem;
+
+  /* Geometry */
+  --radius-none: 0px;
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-pill: 9999px;
+
+  /* Motion */
+  --duration-fast: 160ms;
+  --duration-base: 260ms;
+  --duration-slow: 420ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Layering */
+  --z-base: 1;
+  --z-header: 40;
+  --z-drawer: 50;
+}

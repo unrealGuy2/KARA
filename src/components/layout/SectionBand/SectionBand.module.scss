@@ -1,0 +1,55 @@
+@use "../../../styles/breakpoints" as bp;
+
+.band {
+  color: var(--color-ink);
+}
+
+.canvas {
+  background-color: var(--color-canvas);
+}
+
+.subtle {
+  background-color: var(--color-surface-subtle);
+}
+
+.dark {
+  background-color: var(--color-surface);
+}
+
+.default {
+  padding-block: var(--space-10);
+
+  @include bp.respond-to("md") {
+    padding-block: var(--space-12);
+  }
+
+  @include bp.respond-to("lg") {
+    padding-block: var(--space-14);
+  }
+}
+
+.compact {
+  padding-block: var(--space-8);
+
+  @include bp.respond-to("lg") {
+    padding-block: var(--space-10);
+  }
+}
+
+.hero {
+  padding-top: var(--space-8);
+  padding-bottom: var(--space-12);
+
+  @include bp.respond-to("lg") {
+    padding-top: var(--space-12);
+    padding-bottom: var(--space-14);
+  }
+}
+
+.borderTop {
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.borderBottom {
+  border-bottom: 1px solid var(--color-border-subtle);
+}

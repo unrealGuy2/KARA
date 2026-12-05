@@ -1,0 +1,166 @@
+@use "../../../styles/typography" as type;
+@use "../../../styles/breakpoints" as bp;
+
+.matrix {
+  display: grid;
+
+  @include bp.respond-to("lg") {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.division {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding: var(--space-6);
+  background-color: transparent;
+  border-bottom: 1px solid var(--color-border-subtle);
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 8.5rem;
+    opacity: 0.7;
+    pointer-events: none;
+  }
+
+  & > * {
+    position: relative;
+  }
+
+  &:last-child {
+    border-bottom: 0;
+  }
+
+  &.geospatial-intelligence::before {
+    background:
+      radial-gradient(ellipse at 70% 140%, rgba(91, 155, 213, 0.18), transparent 52%),
+      repeating-radial-gradient(ellipse at 70% 130%, transparent 0 18px, rgba(245, 245, 247, 0.09) 19px 20px);
+  }
+
+  &.agricultural-environmental::before {
+    background:
+      linear-gradient(135deg, transparent 0 54%, rgba(104, 163, 131, 0.14) 54% 55%, transparent 55%),
+      repeating-linear-gradient(90deg, transparent 0 31px, rgba(245, 245, 247, 0.065) 32px 33px);
+  }
+
+  &.custom-geospatial-technology::before {
+    background:
+      linear-gradient(rgba(245, 245, 247, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(245, 245, 247, 0.06) 1px, transparent 1px);
+    background-size: 24px 24px;
+    mask-image: linear-gradient(to bottom, #000, transparent);
+  }
+
+  @include bp.respond-to("md") {
+    padding: var(--space-8);
+  }
+
+  @include bp.respond-to("lg") {
+    border-bottom: 0;
+    border-right: 1px solid var(--color-border-subtle);
+
+    &:last-child {
+      border-right: 0;
+    }
+  }
+}
+
+.top {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.code {
+  @include type.type-mono-label;
+  color: var(--color-ink-muted);
+}
+
+.title {
+  @include type.type-h3;
+  color: var(--color-ink);
+}
+
+.purpose {
+  @include type.type-small;
+  color: var(--color-ink-secondary);
+}
+
+.servicesBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.subLabel {
+  @include type.type-mono-label;
+  font-size: 0.6875rem;
+  color: var(--color-ink-muted);
+}
+
+.serviceList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.serviceItem {
+  @include type.type-small;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-ink);
+  font-weight: 400;
+}
+
+.bullet {
+  width: 4px;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-ink-secondary);
+  flex-shrink: 0;
+}
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.deliverables {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.deliverableText {
+  @include type.type-small;
+  color: var(--color-ink-secondary);
+}
+
+.actionLink {
+  @include type.type-small;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-weight: 500;
+  color: var(--color-ink);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border-subtle);
+  transition: color var(--duration-fast) var(--ease-out);
+
+  &:hover {
+    color: var(--color-ink-secondary);
+  }
+}

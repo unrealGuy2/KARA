@@ -1,0 +1,65 @@
+@use "../../../styles/typography" as type;
+@use "../../../styles/breakpoints" as bp;
+
+.header {
+  display: grid;
+  gap: var(--space-5);
+  margin-bottom: var(--space-8);
+
+  @include bp.respond-to("lg") {
+    margin-bottom: var(--space-10);
+  }
+}
+
+.split {
+  @include bp.respond-to("lg") {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: end;
+    gap: var(--grid-gutter);
+  }
+}
+
+.stacked {
+  max-width: 46rem;
+}
+
+.primary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.eyebrow {
+  @include type.type-mono-label;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-ink-muted);
+}
+
+.marker {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-ink-secondary);
+  flex-shrink: 0;
+}
+
+.index {
+  color: var(--color-ink-secondary);
+}
+
+.divider {
+  opacity: 0.4;
+}
+
+.title {
+  @include type.type-h2;
+  color: var(--color-ink);
+}
+
+.lead {
+  @include type.type-lead;
+  color: var(--color-ink-secondary);
+  max-width: 54ch;
+}

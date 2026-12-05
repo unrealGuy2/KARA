@@ -1,0 +1,146 @@
+@use "../../../styles/typography" as type;
+@use "../../../styles/breakpoints" as bp;
+
+.explorer {
+  display: flex;
+  flex-direction: column;
+}
+
+.tabBar {
+  display: grid;
+  border-bottom: 1px solid var(--color-border-subtle);
+
+  @include bp.respond-to("lg") {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.tab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+  padding: var(--space-5);
+  background-color: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--color-border-subtle);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out);
+
+  @include bp.respond-to("lg") {
+    border-bottom: 0;
+    border-right: 1px solid var(--color-border-subtle);
+
+    &:last-child {
+      border-right: 0;
+    }
+  }
+
+  &:hover {
+    color: var(--color-ink);
+  }
+}
+
+.tabActive {
+  box-shadow: inset 0 -2px 0 0 var(--color-ink);
+
+  @include bp.respond-to("lg") {
+    box-shadow: inset 0 2px 0 0 var(--color-ink);
+  }
+}
+
+.tabCode {
+  @include type.type-mono-label;
+  font-size: 0.6875rem;
+  color: var(--color-ink-muted);
+}
+
+.tabTitle {
+  @include type.type-h4;
+  color: var(--color-ink);
+}
+
+.tabDivision {
+  @include type.type-mono-meta;
+  font-size: 0.75rem;
+  color: var(--color-ink-muted);
+}
+
+.panel {
+  display: grid;
+  gap: var(--space-6);
+  padding: var(--space-6);
+
+  @include bp.respond-to("lg") {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-8);
+    padding: var(--space-8);
+    align-items: start;
+  }
+}
+
+.specColumn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.panelHeader {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.divisionTag {
+  @include type.type-mono-label;
+  font-size: 0.6875rem;
+  color: var(--color-ink-muted);
+}
+
+.panelTitle {
+  @include type.type-h3;
+  color: var(--color-ink);
+}
+
+.panelSummary {
+  @include type.type-small;
+  color: var(--color-ink-secondary);
+}
+
+.specGroups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.specGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.specLabel {
+  @include type.type-mono-label;
+  font-size: 0.6875rem;
+  color: var(--color-ink);
+}
+
+.specList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-left: var(--space-4);
+  border-left: 1px solid var(--color-border);
+
+  li {
+    @include type.type-small;
+    color: var(--color-ink-secondary);
+  }
+}
+
+.plateColumn {
+  width: 100%;
+}

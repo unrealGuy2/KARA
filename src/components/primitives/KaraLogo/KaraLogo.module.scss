@@ -1,0 +1,49 @@
+@use "../../../styles/typography" as type;
+@use "../../../styles/breakpoints" as bp;
+
+.logoFrame {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  width: auto;
+  overflow: visible;
+}
+
+.header {
+  height: 54px;
+
+  @include bp.respond-below("sm") {
+    height: 50px;
+  }
+}
+
+.footer {
+  height: 74px;
+}
+
+.logoImage {
+  display: block;
+  height: 100%;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+}
+
+.emptySlot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 120px;
+  height: 30px;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-xs);
+  background-color: rgba(255, 255, 255, 0.02);
+  color: var(--color-ink-muted);
+  flex-shrink: 0;
+}
+
+.slotLabel {
+  @include type.type-mono-label;
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+}
